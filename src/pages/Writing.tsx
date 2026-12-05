@@ -17,7 +17,7 @@ const modelBookRetailers = [
   { name: "Amazon Paperback", url: "https://www.amazon.com/dp/B0HPY268KS", logo: amazonLogo },
   { name: "Google Play Books", url: "https://play.google.com/store/books/details?id=c7IzEgAAQBAJ", logo: googlePlayLogo },
   { name: "Barnes & Noble", url: "https://www.barnesandnoble.com/s/Inside%20the%20Model%20Mariappan", logo: null },
-  { name: "Spotify", url: "https://open.spotify.com/search/Inside%20the%20Model%20Mariappan/audiobooks", logo: spotifyLogo },
+  { name: "Spotify", url: "https://open.spotify.com/show/1bYfpCb2MIxnG8TbU4mlO0", logo: spotifyLogo },
   { name: "Audible", url: "https://www.audible.com/search?keywords=Inside+the+Model+Mariappan", logo: audibleLogo },
 ];
 

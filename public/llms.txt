@@ -56,6 +56,7 @@ LinkedIn: https://www.linkedin.com/in/jagawins/
 X/Twitter: https://x.com/AXORAHQ
 
 ## Pages
+- [The number that looks fine](https://jagmariappan.com/writing/the-number-that-looks-fine): Research essay with interactive simulations of silent clinical data errors in gout incidence, mixed glucose units, and cervical screening denominators. All patient data is simulated.
 - [Home](/): Overview of Jag Mariappan's executive portfolio.
 - [Work](/work): Roles, ventures, exits, and enterprise leadership history.
 - [AI Capital & Scale](/ai-capital-scale): Frameworks for funding, governing, and scaling AI in regulated systems.

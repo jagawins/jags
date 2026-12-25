@@ -1,6 +1,6 @@
-# Employment update
+# Writing article
 
-- [x] Replace current-employer references with Beth Israel Lahey Health.
-- [x] Mark Stanford Medicine as a prior role through August 2026.
-- [x] Update sitewide title, metadata, navigation descriptions, search, and LLM content.
-- [x] Verify all relevant references and homepage rendering.
+- [x] Add the supplied article to Writing & Insights with its interactive figures and references.
+- [x] Add the full article to both existing search indexes and discovery links.
+- [x] Deploy the updated site search.
+- [x] Check the article, figures, citation copy, and search in the running app.

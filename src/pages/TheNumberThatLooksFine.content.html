@@ -1,0 +1,88 @@
+
+<p class="kick">Research computing, healthcare AI</p>
+<h1>The number that looks fine</h1>
+<p class="sub">Three simple health data queries, 100,000 synthetic patients, and three wrong answers that raised no error.</p>
+<p class="meta">Jag Mariappan · December 2026 · All patient data here is simulated</p>
+
+<p>I wanted to know how wrong a count can be when the query behind it runs perfectly. So I took three questions researchers ask of health records and answered each one twice: the quick way, and the right way.</p>
+<p>The quick count of new gout cases came out at <b>12.7 times the true number</b>. The quick glucose check <b>missed about one in five</b> people it should have flagged. The quick cervical screening rate read <b>59%</b> when the truth was <b>75%</b>.</p>
+<p>None of the queries failed. That matters more now that AI agents are writing them. In a September 2026 preprint, 156 questions each hid one mistake of this kind. A fixed AI pipeline avoided the mistake on half of them. An agent that could check its results and try again managed 75%, and 83% when told to critique its own work.<sup><a href="#r1">1</a></sup></p>
+
+<div class="scroll"><table><thead><tr><th>Question</th><th>Quick answer</th><th>True answer</th><th>What went wrong</th></tr></thead><tbody>
+<tr><td>New gout cases this year</td><td>2,540</td><td>200</td><td>Old cases counted as new</td></tr>
+<tr><td>Glucose of 126 mg/dL or more</td><td>7.2%</td><td>8.9%</td><td>Two units in one column</td></tr>
+<tr><td>Cervical screening rate</td><td>59.2%</td><td>75.0%</td><td>Ineligible women in the denominator</td></tr></tbody></table></div>
+<p class="say" style="margin-top:10px">Averages over 500 simulated populations of 100,000 people.</p>
+
+<h2>How many new gout cases did we see this year?</h2>
+<p>The quick query counts everyone with a gout code this year. But gout is long-lasting. About 3.9% of US adults report having it,<sup><a href="#r2">2</a></sup> while only 0.1% to 0.3% develop it in a given year.<sup><a href="#r3">3</a></sup> Most of the people with a code this year aren't new. They're back.</p>
+<p>The fix is a look-back: search earlier years and remove anyone who already had the diagnosis. How far back you search changes the answer a great deal.</p>
+<figure><h3>Fig. 1. One year of history isn't enough</h3><p class="say" id="s1"></p><div id="f1"></div>
+<div class="ctl"><label for="v">Known patients with a gout code in a given year</label><output id="vo"></output><input id="v" type="range" min="30" max="90" step="5" value="60"></div>
+<div class="ctl"><label for="i">Adults who develop gout each year</label><output id="io"></output><input id="i" type="range" min="0.1" max="0.3" step="0.05" value="0.2"></div>
+<figcaption>Cases counted as new per 100,000 adults, by years of history searched. Bars are expected values from the exact formula, which matched 500 simulated populations. At the starting settings, the simulated ratio with no look-back ranged from 11.1 to 14.6 in 95% of runs. Prevalence is fixed at 3.9%.</figcaption></figure>
+<p>With one year of history the count was still 4.5 times the truth. With five years it was 1.3 times. The size depends on my assumptions, so move the sliders. In every combination I tried, the count with no look-back was at least 4.9 times the truth.</p>
+<p>Real data shows the same pattern. In Korean insurance records, a one-year look-back misclassified 32.8% of apparently new uterine fibroid cases, falling to 6.3% with eleven years.<sup><a href="#r4">4</a></sup> A Canadian study found that four years or more kept the error under 20% for most of the chronic diseases it studied.<sup><a href="#r5">5</a></sup></p>
+
+<h2>How many people have high glucose?</h2>
+<p>Some labs report glucose in mg/dL and others in mmol/L. The same result is 126 in one and 7.0 in the other. Put both in one column, apply one cutoff, and every mmol/L result looks healthy.</p>
+<figure><h3>Fig. 2. The missing patients don't announce themselves</h3><p class="say" id="s2"></p><div id="f2"></div>
+<div class="ctl"><label for="m">Results recorded in mmol/L</label><output id="mo"></output><input id="m" type="range" min="0" max="50" step="5" value="20"></div>
+<figcaption>Share of people at or above 126 mg/dL. Synthetic glucose values; the 20% starting mix is my assumption, not a measured rate. A single high reading is not a diabetes diagnosis.</figcaption></figure>
+<p>The reverse mistake is louder. Apply 7.0 to the raw column and 82% of people are flagged. Someone would notice that. Nobody notices 7.2% in place of 8.9%.</p>
+<p>The clue was in the data all along. One result in five was below 30, a level that would be a medical emergency in mg/dL. One look at the distribution would have caught it.</p>
+
+<h2>What share of women are up to date on cervical screening?</h2>
+<p>The quick query divides women screened by all women. But a woman whose cervix has been removed doesn't need the test. About 21% of US women surveyed in 2016 had had a hysterectomy.<sup><a href="#r6">6</a></sup> Leave them in the denominator and a good program looks like a failing one.</p>
+<figure><h3>Fig. 3. Same care, lower score</h3><p class="say" id="s3"></p><div id="f3"></div>
+<div class="ctl"><label for="h">Women with a prior hysterectomy</label><output id="ho"></output><input id="h" type="range" min="0" max="45" step="1" value="21"></div>
+<figcaption>True screening among eligible women is fixed at 75%, my assumption. The model treats every hysterectomy as removing the cervix, which overstates the gap, because some leave it in place.</figcaption></figure>
+<p>This one can do harm in the other direction. A clinic with older patients would score worse than a clinic with younger ones while giving exactly the same care.</p>
+
+<h2>Why didn't anything catch it?</h2>
+<p>Because nothing was broken. The code ran, the types matched, and every number was plausible. These are errors of meaning, and a database doesn't know what "new" means.</p>
+<p>That is why I'm skeptical when an AI agent hands back a clean number. A loop helps, but it only checks what it thinks to question. The same goes for people.</p>
+<p>So before anyone uses a count, I'd ask for three lines beside it:</p>
+<ol><li><b>How far back did you look</b>, and what happens to the number if you double it?</li><li><b>What did the raw values look like</b> before the cutoff was applied?</li><li><b>Who is in the denominator</b> who could never have been in the numerator?</li></ol>
+<p>The ones who get value from these agents will be the ones who can answer all three.</p>
+
+<h2>How I tested this</h2>
+<p>Each run created 100,000 synthetic people per question, and I repeated it 500 times. No real patient records were used. Published figures set the gout prevalence, the gout incidence range and the hysterectomy rate. The rest are my assumptions: 60% of known gout patients get a code in a given year, with variation between patients; 20% of glucose results are in mmol/L; and 75% of eligible women are screened.</p>
+<p><b>What this doesn't show.</b> It shows how the errors behave, not how often they happen in real studies. It assumes every new case is coded in its first year and that everyone has a full history. Real records are messier, and patients who are new to a health system have no history to search. I didn't test any AI model here; the agent results come from the cited paper.</p>
+<p>The simulation was written and run with help from an AI assistant.</p>
+<details><summary>View the core of the simulation (Python)</summary><pre>rng = np.random.default_rng(20261224)
+N = 100_000
+
+# Gout: who already had it, who is new, who shows up this year
+prior = rng.random(N) &lt; 0.039
+new   = ~prior &amp; (rng.random(N) &lt; 0.002 / (1 - 0.039))
+p     = rng.beta(1.8, 1.2, prior.sum())        # averages 60%
+now   = rng.random(p.size) &lt; p
+past  = rng.random((p.size, 10)) &lt; p[:, None]  # ten earlier years
+for years in (0, 1, 2, 3, 5, 10):
+    seen = past[:, :years].any(axis=1)
+    counted = new.sum() + (now &amp; ~seen).sum()
+
+# Glucose: one column, two units
+dm  = rng.random(N) &lt; 0.12
+v   = np.where(dm, rng.lognormal(np.log(150), .28, N), rng.normal(98, 9.5, N))
+v   = np.clip(v, 50, 600)
+mm  = rng.random(N) &lt; 0.20
+raw = np.where(mm, np.round(v / 18.016, 1), np.round(v))
+quick, true = (raw &gt;= 126).mean(), (v &gt;= 126).mean()
+
+# Screening: who belongs in the denominator
+hyst     = rng.random(N) &lt; 0.211
+screened = ~hyst &amp; (rng.random(N) &lt; 0.75)
+quick, true = screened.mean(), screened.sum() / (~hyst).sum()</pre></details>
+
+<h2>References</h2><ol class="refs">
+<li id="r1">Ziletti A, D'Ambrosi L, Tuchardt M, Kondziella T. Ascent: An Agentic System over the Model Context Protocol for Real-World Clinical Data Analysis. <i>arXiv</i> 2609.24620 (2026, preprint). <a href="https://arxiv.org/abs/2609.24620">arxiv.org/abs/2609.24620</a></li>
+<li id="r2">Chen-Xu M, et al. Contemporary Prevalence of Gout and Hyperuricemia in the United States and Decadal Trends. <i>Arthritis Rheumatol</i> 71, 991–999 (2019). <a href="https://doi.org/10.1002/art.40807">doi.org/10.1002/art.40807</a></li>
+<li id="r3">Singh JA, Gaffo A. Gout epidemiology and comorbidities. <i>Semin Arthritis Rheum</i> 50, S11–S16 (2020). <a href="https://doi.org/10.1016/j.semarthrit.2020.04.008">doi.org/10.1016/j.semarthrit.2020.04.008</a></li>
+<li id="r4">Kim M, et al. The effect of the look-back period for estimating incidence using administrative data. <i>BMC Health Serv Res</i> 20, 166 (2020). <a href="https://doi.org/10.1186/s12913-020-5016-y">doi.org/10.1186/s12913-020-5016-y</a></li>
+<li id="r5">Nanditha NGA, et al. The impact of lookback windows on the prevalence and incidence of chronic diseases among people living with HIV. <i>BMC Med Res Methodol</i> 22, 1 (2022). <a href="https://doi.org/10.1186/s12874-021-01448-x">doi.org/10.1186/s12874-021-01448-x</a></li>
+<li id="r6">Harvey SV, et al. Trends and predictors of hysterectomy prevalence among women in the United States. <i>Am J Obstet Gynecol</i> 227, 611.e1–611.e12 (2022). <a href="https://doi.org/10.1016/j.ajog.2022.06.028">doi.org/10.1016/j.ajog.2022.06.028</a></li></ol>
+<p class="say">References 2 to 6 were found through PubMed.</p>
+<h2>Cite this</h2><p id="cite">Mariappan, J. The number that looks fine. jagmariappan.com (December 2026).</p><button id="cp" type="button">Copy citation</button><span id="copy-status" role="status" class="say" style="margin-left:12px"></span>
+<p class="say" style="margin-top:36px">Views here are my own.</p>

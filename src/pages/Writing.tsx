@@ -37,6 +37,14 @@ const healthBookRetailers = [
 ];
 const posts = [
   {
+    title: "The number that looks fine",
+    url: "/writing/the-number-that-looks-fine",
+    date: "December 2026",
+    excerpt: "Three simple health data queries, 100,000 synthetic patients, and three wrong answers that raised no error. Explore the interactive figures.",
+    internal: true,
+    category: "Research",
+  },
+  {
     title: "Research Computing: From Wish to System",
     url: "/writing/research-computing-wish-to-system",
     date: "2026",

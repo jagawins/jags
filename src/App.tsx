@@ -28,6 +28,7 @@ import ResearchInformatics from "./pages/ResearchInformatics";
 import ResearchVisionFrameworks from "./pages/ResearchVisionFrameworks";
 import ResearchWishToSystem from "./pages/ResearchWishToSystem";
 import BookYourHealthDataAI from "./pages/BookYourHealthDataAI";
+import TheNumberThatLooksFine from "./pages/TheNumberThatLooksFine";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -64,6 +65,7 @@ const App = () => (
             <Route path="/research-vision-frameworks" element={<ResearchVisionFrameworks />} />
             <Route path="/writing/research-computing-wish-to-system" element={<ResearchWishToSystem />} />
             <Route path="/your-health-your-data-your-ai" element={<BookYourHealthDataAI />} />
+            <Route path="/writing/the-number-that-looks-fine" element={<TheNumberThatLooksFine />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

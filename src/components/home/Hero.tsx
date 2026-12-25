@@ -20,7 +20,7 @@ const Hero = () => {
               className="body-large text-muted-foreground max-w-2xl mb-4 animate-fade-in"
               style={{ opacity: 0, animationDelay: '150ms', animationFillMode: 'forwards' }}
             >
-              Leading research computing, HPC, AI infrastructure, and biomedical discovery at Beth Israel Lahey Health since September 2026, with $154M P&L ownership, two successful exits, and C-suite experience.
+              Leading research computing, HPC, AI infrastructure, and biomedical discovery at Beth Israel Lahey Health, with $154M P&L ownership, two successful exits, and C-suite experience.
             </p>
             <p 
               className="text-base text-muted-foreground max-w-2xl mb-6 italic animate-fade-in"

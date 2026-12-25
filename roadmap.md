@@ -1,6 +1,6 @@
-# Writing article
+# Recent Medium articles
 
-- [x] Add the supplied article to Writing & Insights with its interactive figures and references.
-- [x] Add the full article to both existing search indexes and discovery links.
-- [x] Deploy the updated site search.
-- [x] Check the article, figures, citation copy, and search in the running app.
+- [x] Read the two December articles from the public Medium profile.
+- [x] Add accurate summaries, dates, categories, and direct article links to Writing & Insights.
+- [x] Verify the listings in the running site.
+- [ ] Confirm full republication versus summaries before publishing the update.

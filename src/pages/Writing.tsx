@@ -113,16 +113,18 @@ const posts = [
 
 const mediumPosts = [
   {
-    title: "The Governance Gap in Enterprise AI",
-    excerpt: "Why most AI initiatives fail at the intersection of ambition and accountability.",
+    title: "What did the model read before it met your patient?",
+    url: "https://medium.com/@jagawins/what-did-the-model-read-before-it-met-your-patient-a9021876ff83",
+    date: "December 25, 2026",
+    category: "Healthcare AI",
+    excerpt: "What the public record reveals about medical AI training data, patient records, and benchmark reliability. Five questions to ask a vendor before you sign.",
   },
   {
-    title: "Decision Systems at Scale",
-    excerpt: "Building operational frameworks that survive complexity and growth.",
-  },
-  {
-    title: "Healthcare's AI Inflection Point",
-    excerpt: "What healthcare operators must understand before the next wave arrives.",
+    title: "The night shift that never sleeps: who holds the key when AI runs the study?",
+    url: "https://medium.com/@jagawins/the-night-shift-that-never-sleeps-who-holds-the-key-when-ai-runs-the-study-dd091e2e2db0",
+    date: "December 24, 2026",
+    category: "Research",
+    excerpt: "An imagined overnight research study meets the evidence on agentic AI, MCP access, and prompt injection. Five decisions about identity, tools, safeguards, review, and who can switch the agent off.",
   },
 ];
 
@@ -341,18 +343,18 @@ const Writing = () => {
           <div className="border-t border-border pt-16 mt-8">
             <div className="mb-8">
               <h2 className="font-serif text-2xl md:text-3xl font-medium text-foreground mb-3">
-                Featured on Medium
+                Recent articles on Medium
               </h2>
               <p className="text-muted-foreground">
-                Synthesized insights on AI, Governance, and Operational Scale.
+                My latest published articles on healthcare AI and research computing. Read the full articles on Medium.
               </p>
             </div>
 
             <div className="space-y-0">
               {mediumPosts.map((post, index) => (
                 <a
-                  key={index}
-                  href="https://medium.com/@jagawins/"
+                  key={post.url}
+                  href={post.url}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group block border-t border-border py-8 transition-colors hover:bg-muted/30 animate-fade-in"
@@ -360,11 +362,17 @@ const Writing = () => {
                 >
                   <div className="flex items-start justify-between gap-6">
                     <div className="flex-1">
+                      <p className="text-xs font-semibold tracking-wider uppercase text-primary/80 mb-2">
+                        {post.category}
+                      </p>
                       <h3 className="font-serif text-lg md:text-xl font-medium text-foreground group-hover:text-primary transition-colors leading-tight mb-2">
                         {post.title}
                       </h3>
                       <p className="text-muted-foreground leading-relaxed max-w-2xl">
                         {post.excerpt}
+                      </p>
+                      <p className="text-sm text-muted-foreground/70 mt-2">
+                        {post.date}
                       </p>
                     </div>
                     <div className="flex items-center gap-2 text-primary shrink-0 mt-1">

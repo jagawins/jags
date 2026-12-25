@@ -14,7 +14,7 @@ const projects = [
   },
   {
     name: "Stanford Medicine",
-    outcome: "Prior • Through Aug 2026",
+    outcome: "Prior",
     role: "VP-Equivalent Executive — Enterprise AI, Research Informatics & Governance",
     bullets: [
       "Reported directly to C-suite executive leadership (CMO, CIO) with accountability for AI and digital health strategy across the institution — including budget authority, vendor approval, and technology governance decisions escalated to executive administration",

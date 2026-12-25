@@ -117,7 +117,7 @@ const mediumPosts = [
     url: "https://medium.com/@jagawins/what-did-the-model-read-before-it-met-your-patient-a9021876ff83",
     date: "December 25, 2026",
     category: "Healthcare AI",
-    excerpt: "What the public record reveals about medical AI training data, patient records, and benchmark reliability. Five questions to ask a vendor before you sign.",
+    excerpt: 'Frontier AI models learned most of their medicine by reading about it. What they read is harder to find out. This article follows health and research data through training, looks at what AI companies disclose about patient records, and explains why a "looped" model may not know more medicine. It ends with five questions to ask a vendor before you sign.',
   },
   {
     title: "The night shift that never sleeps: who holds the key when AI runs the study?",

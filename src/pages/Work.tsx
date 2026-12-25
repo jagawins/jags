@@ -3,7 +3,7 @@ import SEO from "@/components/SEO";
 const projects = [
   {
     name: "Beth Israel Lahey Health",
-    outcome: "Current • Since Sep 2026",
+    outcome: "Current",
     role: "Executive Director",
     bullets: [
       "Leading research computing and informatics across high-performance computing, AI infrastructure, and biomedical discovery",
